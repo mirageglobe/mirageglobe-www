@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="mirageglobe">
-  <!-- matches the nav mark in BaseLayout: prof-blue tile, white M -->
-  <rect width="64" height="64" rx="14" fill="#3e63dd"/>
+  <!-- matches the nav mark in BaseLayout: navy tile, M, and a band of wave dots -->
+  <rect width="64" height="64" rx="14" fill="#26243f"/>
   <!-- M drawn as a path rather than text, so it does not depend on a font being present -->
-  <path fill="#ffffff" d="M16 44V20h8l8 12 8-12h8v24h-7V31l-7 10h-4l-7-10v13z"/>
+  <path fill="#f3f1f2" d="M16 40V16h8l8 12 8-12h8v24h-7V27l-7 10h-4l-7-10v13z"/>
+  <circle cx="15" cy="52" r="4.4" fill="#9fb4dc"/><circle cx="27" cy="52" r="4.4" fill="#5b62c4"/>
+  <circle cx="39" cy="52" r="4.4" fill="#9fb4dc"/><circle cx="51" cy="52" r="4.4" fill="#e8b48a"/>
 </svg>
