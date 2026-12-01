@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v7.4.7"><meta name="build" content="20261201-d583566"><!-- SEO --><title>Running Your Own Web Stack in 2026: DNS, Web Server, Database and Mail - MirageGlobe</title><meta name="description" content="Four 2012 server guides folded into one: what to put on a fresh server, what to rent instead, and the old tips I would not repeat."><link rel="canonical" href="https://www.mirageglobe.com/blog/running-your-own-web-stack/"><link rel="alternate" type="application/rss+xml" title="mirageglobe" href="https://www.mirageglobe.com/rss.xml"><!-- Open Graph / Facebook --><meta property="og:type" content="article"><meta property="og:url" content="https://www.mirageglobe.com/blog/running-your-own-web-stack/"><meta property="og:title" content="Running Your Own Web Stack in 2026: DNS, Web Server, Database and Mail - MirageGlobe"><meta property="og:description" content="Four 2012 server guides folded into one: what to put on a fresh server, what to rent instead, and the old tips I would not repeat."><meta property="og:image" content="https://www.mirageglobe.com/og/running-your-own-web-stack.png"><meta property="og:site_name" content="mirageglobe"><meta property="og:locale" content="en_GB"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://www.mirageglobe.com/blog/running-your-own-web-stack/"><meta property="twitter:title" content="Running Your Own Web Stack in 2026: DNS, Web Server, Database and Mail - MirageGlobe"><meta property="twitter:description" content="Four 2012 server guides folded into one: what to put on a fresh server, what to rent instead, and the old tips I would not repeat."><meta property="twitter:image" content="https://www.mirageglobe.com/og/running-your-own-web-stack.png"><link rel="stylesheet" href="/assets/BaseLayout.C274iawo.css"><style>@media (prefers-reduced-motion:no-preference){svg[data-astro-cid-rjra6uzm].animated .drift[data-astro-cid-rjra6uzm]{transform-box:fill-box;transform-origin:50%;animation:12s ease-in-out infinite alternate svgDrift}svg[data-astro-cid-rjra6uzm].animated .pulse[data-astro-cid-rjra6uzm]{transform-box:fill-box;transform-origin:50%;animation:3s ease-in-out infinite svgPulse}svg[data-astro-cid-rjra6uzm].animated .pulse2[data-astro-cid-rjra6uzm]{transform-box:fill-box;transform-origin:50%;animation:5s ease-in-out infinite reverse svgPulse}svg[data-astro-cid-rjra6uzm].animated .spin[data-astro-cid-rjra6uzm]{transform-box:fill-box;transform-origin:50%;animation:25s linear infinite svgSpin}svg[data-astro-cid-rjra6uzm].animated .float[data-astro-cid-rjra6uzm]{transform-box:fill-box;transform-origin:50%;animation:6s ease-in-out infinite alternate svgFloat}}@keyframes svgDrift{0%{transform:translate(0)scale(1)}to{transform:translate(-36px,24px)scale(1.08)}}@keyframes svgPulse{0%,to{opacity:.05;transform:scale(.88)}50%{opacity:.35;transform:scale(1.12)}}@keyframes svgSpin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes svgFloat{0%{transform:translateY(0)}to{transform:translateY(-16px)}}
+</style></head><body class="min-h-screen relative"><!-- Atmospheric Background --><div class="fixed inset-0 -z-10 bg-soft-slate"><div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-prof-blue/5 rounded-full blur-[120px]"></div><div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-prof-blue/3 rounded-full blur-[100px]"></div></div><nav class="sticky top-0 z-50 glass border-b border-slate-200/30"><div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center"><a href="/" class="group flex items-center gap-3"><!-- same mark as favicon.svg: navy tile, M, and a band of wave dots --><svg class="w-8 h-8 group-hover:rotate-6 transition-transform" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#26243f"></rect><path fill="#f3f1f2" d="M16 40V16h8l8 12 8-12h8v24h-7V27l-7 10h-4l-7-10v13z"></path><circle cx="15" cy="52" r="4.4" fill="#9fb4dc"></circle><circle cx="27" cy="52" r="4.4" fill="#5b62c4"></circle><circle cx="39" cy="52" r="4.4" fill="#9fb4dc"></circle><circle cx="51" cy="52" r="4.4" fill="#e8b48a"></circle></svg><span class="text-xl font-extrabold tracking-tighter text-slate-900">mirageglobe</span></a><div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600"><a href="/" class="hover:text-prof-blue transition-colors">Writing</a><a href="/hello" class="hover:text-prof-blue transition-colors">Hello</a><a href="https://pages.alldaycity.com/mirageglobe" class="hover:text-prof-blue transition-colors">Archive</a></div><button id="mobile-menu-button" type="button" class="md:hidden flex flex-col gap-1.5 p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><span class="w-5 h-0.5 bg-slate-600 transition-transform"></span><span class="w-5 h-0.5 bg-slate-600 transition-opacity"></span><span class="w-5 h-0.5 bg-slate-600 transition-transform"></span></button></div><div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/30 px-6 py-4 flex flex-col gap-4 text-sm font-semibold text-slate-600"><a href="/" class="hover:text-prof-blue transition-colors">Writing</a><a href="/hello" class="hover:text-prof-blue transition-colors">Hello</a><a href="https://pages.alldaycity.com/mirageglobe" class="hover:text-prof-blue transition-colors">Archive</a></div></nav><script>
+			(function () {
+				var button = document.getElementById('mobile-menu-button');
+				var menu = document.getElementById('mobile-menu');
+				if (!button || !menu) return;
+				button.addEventListener('click', function () {
+					var isOpen = menu.classList.toggle('hidden') === false;
+					button.setAttribute('aria-expanded', String(isOpen));
+				});
+				menu.querySelectorAll('a').forEach(function (link) {
+					link.addEventListener('click', function () {
+						menu.classList.add('hidden');
+						button.setAttribute('aria-expanded', 'false');
+					});
+				});
+			})();
+		</script><main class="max-w-7xl mx-auto px-6"><article class="py-16 max-w-2xl"><a href="/" class="text-sm text-slate-400 hover:text-prof-blue transition-colors mb-8 inline-block">← Writing</a><div class="relative w-full h-56 rounded-2xl overflow-hidden bg-gradient-to-br from-navy/12 via-periwinkle/8 to-transparent border border-slate-200/60" data-astro-cid-rjra6uzm><svg class="absolute inset-0 w-full h-full animated" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 800 224" preserveAspectRatio="xMidYMid slice" data-astro-cid-rjra6uzm><defs data-astro-cid-rjra6uzm><filter id="noise-ctftq" x="0%" y="0%" width="100%" height="100%" data-astro-cid-rjra6uzm><feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="3" stitchTiles="stitch" result="noise" data-astro-cid-rjra6uzm></feTurbulence><feColorMatrix type="saturate" values="0" in="noise" result="grey" data-astro-cid-rjra6uzm></feColorMatrix><feBlend in="SourceGraphic" in2="grey" mode="overlay" data-astro-cid-rjra6uzm></feBlend></filter><pattern id="dots-ctftq" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse" data-astro-cid-rjra6uzm><circle cx="1.5" cy="1.5" r="1.2" fill="#26243f" opacity="0.15" data-astro-cid-rjra6uzm></circle></pattern></defs><rect width="800" height="224" fill="url(#dots-ctftq)" data-astro-cid-rjra6uzm></rect><rect width="800" height="224" fill="#26243f" opacity="0.025" filter="url(#noise-ctftq)" data-astro-cid-rjra6uzm></rect><g data-astro-cid-rjra6uzm><ellipse cx="600" cy="112" rx="280" ry="80" fill="none" stroke="#26243f" stroke-width="1.5" opacity="0.2" class="spin" data-astro-cid-rjra6uzm></ellipse><ellipse cx="600" cy="112" rx="200" ry="55" fill="none" stroke="#5b62c4" stroke-width="1" opacity="0.15" class="spin" style="animation-direction:reverse;animation-duration:18s" data-astro-cid-rjra6uzm></ellipse><ellipse cx="600" cy="112" rx="320" ry="45" fill="none" stroke="#26243f" stroke-width="1" opacity="0.12" transform="rotate(-40 600 112)" data-astro-cid-rjra6uzm></ellipse><circle cx="720" cy="60" r="4" fill="#26243f" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="480" cy="155" r="3" fill="#5b62c4" opacity="0.3" data-astro-cid-rjra6uzm></circle><circle cx="780" cy="120" r="2.5" fill="#26243f" opacity="0.35" data-astro-cid-rjra6uzm></circle><circle cx="450" cy="80" r="2" fill="#5b62c4" opacity="0.25" data-astro-cid-rjra6uzm></circle><circle cx="50" cy="20" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="130" cy="45" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="210" cy="18" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="350" cy="35" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="500" cy="15" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="650" cy="40" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="750" cy="22" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="30" cy="80" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="90" cy="110" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="170" cy="90" r="1.2" fill="#5b62c4" opacity="0.4" data-astro-cid-rjra6uzm></circle><circle cx="650" cy="112" r="180" fill="#26243f" opacity="0.07" class="drift" data-astro-cid-rjra6uzm></circle><circle cx="650" cy="112" r="180" fill="none" stroke="#26243f" stroke-width="1.5" opacity="0.18" class="pulse" data-astro-cid-rjra6uzm></circle><circle cx="720" cy="60" r="6" fill="#5b62c4" opacity="0.5" class="float" data-astro-cid-rjra6uzm></circle></g></svg></div><div class="text-sm text-slate-400 font-mono mt-8 mb-3 flex flex-wrap items-center gap-x-2"><time datetime="2012-07-29T00:00:00.000Z">2012-07-29</time><span>&middot;</span><span>10 min read</span><span>&middot;</span><span>updated <time datetime="2026-12-01T00:00:00.000Z">2026-12-01</time></span></div><span class="text-sm text-slate-500 font-medium block mb-2">By Jimmy MG Lim</span><h1 class="text-4xl font-extrabold tracking-tight text-slate-900 mb-4">Running Your Own Web Stack in 2026: DNS, Web Server, Database and Mail</h1><div class="mb-12 pb-8 border-b border-slate-100"><p class="text-lg text-slate-600 mb-4"><em>Four 2012 server guides folded into one: what to put on a fresh server, what to rent instead, and the old tips I would not repeat.</em></p><div class="flex flex-wrap gap-2"><a href="/tags/cloud" class="text-xs font-semibold uppercase tracking-wide text-prof-blue bg-prof-blue/10 rounded-full px-3 py-1 hover:bg-prof-blue/20 transition-colors">cloud</a><a href="/tags/web" class="text-xs font-semibold uppercase tracking-wide text-prof-blue bg-prof-blue/10 rounded-full px-3 py-1 hover:bg-prof-blue/20 transition-colors">web</a><a href="/tags/engineering" class="text-xs font-semibold uppercase tracking-wide text-prof-blue bg-prof-blue/10 rounded-full px-3 py-1 hover:bg-prof-blue/20 transition-colors">engineering</a></div></div><div class="prose prose-slate max-w-none"><p>In 2012 I wrote a series of “draw up” guides for people building a personal server: an Ubuntu server environment, a web database, a lightweight mail server and a web service. This post folds all four into one, and picks up where <a href="/blog/your-first-cloud-server">your first cloud server</a> stops. That post gets you a patched, locked-down machine. This one covers what you put on it, and what you should not.</p>
+<p>Much of the 2012 text was installing things with <code>apt-get</code> and editing files by hand. I have cut most of that. What is left is the part that lasts: the map of the pieces, the choices at each one, and the traps.</p>
+<h2 id="the-map">The map</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">piece</th>
+<th style="text-align: left">what it does</th>
+<th style="text-align: left">2012 me</th>
+<th style="text-align: left">2026 me</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left">DNS</td>
+<td style="text-align: left">turns a name into your server’s address</td>
+<td style="text-align: left">a registrar and a few records</td>
+<td style="text-align: left">the same, plus TXT records for mail and verification</td>
+</tr>
+<tr>
+<td style="text-align: left">web server</td>
+<td style="text-align: left">answers requests on ports 80 and 443</td>
+<td style="text-align: left">Apache, Cherokee or Lighttpd</td>
+<td style="text-align: left">nginx or Caddy, with automatic HTTPS</td>
+</tr>
+<tr>
+<td style="text-align: left">app runtime</td>
+<td style="text-align: left">runs your code</td>
+<td style="text-align: left">PHP, installed on the server</td>
+<td style="text-align: left">PHP-FPM, or your app in a container behind the web server</td>
+</tr>
+<tr>
+<td style="text-align: left">database</td>
+<td style="text-align: left">stores your data</td>
+<td style="text-align: left">MySQL, SQLite, MongoDB, CouchDB</td>
+<td style="text-align: left">PostgreSQL by default, SQLite for small things</td>
+</tr>
+<tr>
+<td style="text-align: left">mail</td>
+<td style="text-align: left">sends and receives email for your domain</td>
+<td style="text-align: left">Google Apps, free for 50 users</td>
+<td style="text-align: left">a hosted mail service, with SPF, DKIM and DMARC set up</td>
+</tr>
+<tr>
+<td style="text-align: left">housekeeping</td>
+<td style="text-align: left">time, logs, backups, patches</td>
+<td style="text-align: left">cron jobs and manual checks</td>
+<td style="text-align: left">systemd, journald, automatic updates and tested backups</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-dns-point-your-name-at-your-server">1. DNS: point your name at your server</h2>
+<p>DNS is the phone book. You buy a domain from a registrar and tell it where your server is. The records you need are few:</p>
+<ul>
+<li><strong>A</strong> (and <strong>AAAA</strong> for IPv6): a name to an address. <code>example.com</code> to <code>203.0.113.10</code>.</li>
+<li><strong>CNAME:</strong> an alias. <code>www.example.com</code> to <code>example.com</code>.</li>
+<li><strong>MX:</strong> where mail for the domain goes, with a priority number (lower is preferred).</li>
+<li><strong>TXT:</strong> free-form text. Today it carries the proof that you own the domain and the rules that keep your email from being faked, which I cover under mail.</li>
+</ul>
+<p>My 2012 advice still holds in two places. Use a large, established registrar or DNS host, not a small unknown one, and prefer the DNS system of your registrar or cloud provider over a clever self-hosted setup. I would add two things: turn on two-factor sign-in for the registrar account, because whoever controls your domain controls your email and your site, and turn on the registrar lock.</p>
+<p><strong>TTL</strong> is how long other servers may cache an answer. I wrote “84600” for 24 hours in 2012, which was a typo for 86400. A low TTL (300 seconds, five minutes) is handy before a move, because a change takes effect quickly. After things settle, an hour or more is fine. And “propagation” is not instant: some resolvers cache longer than they should.</p>
+<p>To find your server’s address I told you to run <code>ifconfig</code> on it. Use your provider’s console instead, or <code>ip addr</code>, because a server’s own view may show a private address, not the public one.</p>
+<h2 id="2-the-web-server">2. The web server</h2>
+<p>The 2012 post said to call it an “HTTP server”, not a web server, to make the term clearer: all it does is sit on a port and answer requests. I still like that. It also said PHP is only an interpreter that turns scripts into HTML, and that you need an HTTP server to hand that HTML to the world. That is still exactly right, and it is why you do not need PHP at all: Python, Ruby, Node and Go all do the same job.</p>
+<p>Today’s choices:</p>
+<ul>
+<li><strong>nginx or Caddy</strong> as the front door. Caddy gets and renews HTTPS certificates by itself. With nginx you add an automatic certificate client (see <a href="/blog/ssl-certificates-and-encryption">TLS certificates in 2026</a>).</li>
+<li><strong>PHP-FPM</strong> if you run PHP, with nginx passing requests to it.</li>
+<li><strong>A reverse proxy</strong> if your app is something else: the web server handles HTTPS and static files, and forwards the rest to your app on a local port.</li>
+<li><strong>Containers</strong> for the app itself, so the server stays clean (see <a href="/blog/getting-started-with-docker">getting started with containers</a>).</li>
+</ul>
+<p>Web files still conventionally live in <code>/var/www/</code>, and logs in <code>/var/log/</code>.</p>
+<h2 id="3-the-htaccess-tips-translated">3. The <code>.htaccess</code> tips, translated</h2>
+<p>In 2012 I pasted a set of <code>.htaccess</code> tips, which are Apache settings. Lighttpd and Cherokee, the servers I used, are rarely seen now. The needs have not changed, so here is what each one looks like in nginx:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">need</th>
+<th style="text-align: left">2012 (Apache)</th>
+<th style="text-align: left">2026 (nginx)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left">custom “404 not found” page</td>
+<td style="text-align: left"><code>ErrorDocument 404 /x.html</code></td>
+<td style="text-align: left"><code>error_page 404 /x.html;</code></td>
+</tr>
+<tr>
+<td style="text-align: left">no folder listings</td>
+<td style="text-align: left"><code>Options -Indexes</code></td>
+<td style="text-align: left"><code>autoindex off;</code> (the default)</td>
+</tr>
+<tr>
+<td style="text-align: left">default start page</td>
+<td style="text-align: left"><code>DirectoryIndex a.html</code></td>
+<td style="text-align: left"><code>index a.html index.html;</code></td>
+</tr>
+<tr>
+<td style="text-align: left">block database file download</td>
+<td style="text-align: left">deny <code>.sqlite</code> files</td>
+<td style="text-align: left">do not put the file in the web root at all</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the real lesson. I showed how to stop visitors downloading a SQLite database that sits in the public web folder. The better fix is to never put it there. Keep data and configuration outside the folder the web server publishes.</p>
+<h2 id="4-the-database">4. The database</h2>
+<p>In 2012 I compared MySQL and MariaDB, SQLite, MongoDB and CouchDB. The landscape is calmer now:</p>
+<ul>
+<li><strong>PostgreSQL</strong> is the default choice. The <a href="https://survey.stackoverflow.co/2025/technology/">2025 Stack Overflow survey</a> ranks it the most used database. It handles relational data well and also stores JSON, so many projects no longer need a separate document database to start.</li>
+<li><strong>MySQL and MariaDB</strong> are still very widely run, mostly because so much software expects them (WordPress, for one). They are a fine choice when your software asks for them.</li>
+<li><strong>SQLite</strong> is still the one to know for small apps and sites. The 2012 description holds: it is an embedded database, a single local file, with no server to run. It is more capable than people expect.</li>
+<li><strong>MongoDB and CouchDB</strong> still exist and still suit document-shaped data. Pick them for that reason, not by habit.</li>
+</ul>
+<p>For anything that matters, run the database on a managed service or back it up on a schedule, and test the restore.</p>
+<p>A warning about phpMyAdmin, which I recommended in 2012 as a friendly front for MySQL. A database admin page on a public web address is a favourite target. If you use one, do not expose it to the internet: reach it through an SSH tunnel, or only from an address you allow.</p>
+<h2 id="5-mail">5. Mail</h2>
+<p>My 2012 mail post said “it has a high chance of screwing up your configs” and advised putting any mail server on a machine of its own. I would go further now: do not run your own, unless you want the hobby.</p>
+<p>What I recommended then was Google Apps, which gave a domain up to 50 free accounts. That offer is gone. Google stopped signing up new customers for the free edition in December 2012, and <a href="https://9to5google.com/2022/01/19/g-suite-legacy-free-edition/">moved the remaining legacy free accounts to paid plans in 2022</a>, with a limited personal-use exception whose current status you should check. Hosted mail is a paid service now, per user per month, from Google Workspace, Microsoft 365 or smaller providers. For a personal domain it is a cheap and good trade.</p>
+<p>Why self-hosting is harder than it was:</p>
+<ul>
+<li><strong>Mail from a new server is distrusted by default.</strong> The big providers expect your domain to prove it is who it says. Gmail and Yahoo started enforcing <a href="https://martech.org/new-rules-for-bulk-email-senders-from-google-yahoo-what-you-need-to-know/">authentication rules for bulk senders in February 2024</a>, and Microsoft’s Outlook.com followed in May 2025, according to vendor summaries. The bulk thresholds are high (around 5,000 messages a day) but the same checks decide whether ordinary mail reaches an inbox.</li>
+<li><strong>You must publish three TXT records.</strong> <strong>SPF</strong> lists the servers allowed to send for your domain. <strong>DKIM</strong> adds a signature to each message. <strong>DMARC</strong> tells receivers what to do when those checks fail. A hosted provider gives you the exact records to copy.</li>
+<li><strong>Cloud providers block port 25 by default.</strong> AWS and Google Cloud both restrict outbound port 25, the port servers use to deliver mail, so a fresh cloud server often cannot send at all until you ask for it to be unblocked, and the request can be refused. The usual answer is an authenticated relay or a transactional email service.</li>
+</ul>
+<p>The 2012 domain-validation step was to upload an HTML file or add a CNAME. That is still how it works, but with a TXT record, and I would now always pick the DNS method, because it needs no web server.</p>
+<h2 id="6-housekeeping-on-the-server">6. Housekeeping on the server</h2>
+<p>A few old habits from the “Ubuntu server environment” post, brought up to date:</p>
+<ul>
+<li><strong>Time.</strong> I had you add a daily <code>ntpdate</code> cron job. Do not. A current Ubuntu server keeps its clock synchronised on its own. Check with <code>timedatectl</code>, which should say the clock is synchronised.</li>
+<li><strong>Services.</strong> I pointed you to <code>/etc/init.d/</code>. Services are now managed by systemd: <code>systemctl status nginx</code> to look, <code>systemctl restart nginx</code> to restart, and <code>journalctl -u nginx</code> for that service’s logs.</li>
+<li><strong>Changing your shell in <code>/etc/passwd</code>.</strong> Ubuntu already gives you bash for your user, and <code>chsh</code> is the safer tool if you want to change it.</li>
+<li><strong>Permissions.</strong> My cheat sheet included <code>chmod -R 777 myfolder</code>. Do not ever do that. It lets every user on the machine write to the files. If something fails on permissions, fix the owner or the group, as with the <code>www-data</code> problem I mentioned for uploads, and use 755 for folders and 644 for files.</li>
+<li><strong>Scanning.</strong> <code>nmap</code> is still the right tool to see what ports your server shows to the world. Run it against your own address, and expect to see only the ports you opened. The firewall steps are in the <a href="/blog/your-first-cloud-server">cloud server post</a>.</li>
+<li><strong>Antivirus.</strong> I installed ClamAV for servers that handle mail or uploads. It is still maintained and useful in that narrow case, such as scanning uploaded files, but it is not a general defence for a server. Patching is.</li>
+</ul>
+<h2 id="7-backups-and-checking-it-works">7. Backups and checking it works</h2>
+<p>The part I left out. A server is only as good as its last restore.</p>
+<ul>
+<li><strong>Back up</strong> the database, your uploaded files and your configuration, on a schedule, with a copy kept off the server. The 3-2-1 rule is in <a href="/blog/windows-and-linux-desktop-security">keeping your computer safe in 2026</a>.</li>
+<li><strong>Test a restore</strong> once, onto a fresh machine, before you need it.</li>
+<li><strong>Monitor.</strong> A free uptime check that emails you when the site is down, and an alert when a certificate has fewer than 14 days left.</li>
+<li><strong>Write it down,</strong> or better, script it, so rebuilding is a command and not a weekend.</li>
+</ul>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+<li>Buy your domain from a big registrar, lock it and turn on two-factor sign-in.</li>
+<li>Run nginx or Caddy with automatic HTTPS, and keep data outside the web folder.</li>
+<li>Use PostgreSQL by default, SQLite for small things, and never expose a database admin page.</li>
+<li>Do not run your own mail. If you must, publish SPF, DKIM and DMARC, and expect port 25 to be blocked.</li>
+<li>Let systemd, automatic updates and a tested backup do the housekeeping.</li>
+</ul>
+</div><div class="mt-16 pt-8 border-t border-slate-100 flex flex-wrap items-center gap-4 text-sm font-semibold"><span class="text-slate-500">Found this useful?</span><a href="https://bsky.app/profile/mirageglobe.bsky.social" class="text-prof-blue hover:underline">Follow on Bluesky</a><a href="https://x.com/mirageglobe" class="text-prof-blue hover:underline">Follow on X</a><a href="https://www.linkedin.com/in/mirageglobe/" class="text-prof-blue hover:underline">Connect on LinkedIn</a></div><p class="mt-8 text-sm text-slate-500 leading-relaxed">Jimmy MG Lim writes about software engineering and cloud infrastructure. Runs a small consultancy between London and Singapore; <a href="/hello" class="text-prof-blue hover:underline font-semibold">say hello</a>.</p></article></main><footer class="bg-navy text-slate-400 py-24 mt-24"><div class="max-w-7xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-center mb-16 pb-16 border-b border-white/5"><div><h3 class="text-white text-2xl font-bold mb-4">mirageglobe</h3><p class="max-w-md">Writing on software engineering and cloud infrastructure, with consulting on the side.</p></div><div class="flex gap-4 md:justify-end"><a href="/hello" class="btn-pill bg-white/5 text-white border-white/10 hover:bg-white/10">Say hello</a></div></div><div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm"><p>© 2000 - present mirageglobe. All rights reserved. <span class="text-slate-600">build 20261201-d583566</span></p><div class="flex gap-6"><a href="/privacy" class="hover:text-peach transition-colors">Privacy Policy</a><a href="/hello" class="hover:text-peach transition-colors">Hello</a><a href="https://bsky.app/profile/mirageglobe.bsky.social" class="hover:text-peach transition-colors">Bluesky</a><a href="https://www.linkedin.com/in/mirageglobe/" class="hover:text-peach transition-colors">LinkedIn</a></div></div></div></footer><!-- visit counts: goatcounter, cookieless, so it needs no consent; the endpoint is public --><script data-goatcounter="https://mirageglobe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
